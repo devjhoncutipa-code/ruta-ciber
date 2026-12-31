@@ -1,0 +1,153 @@
+/* El mismo orden en todas las páginas: título y resumen, línea, secciones con título subrayado y filas alineadas. */
+
+/* Texto justificado */
+:is(.prosa, .consulta, .cabeza, .letrero, .cat-cab, .web, .nota, .pregunta, .banco, .puesto, .mision, .resultado, .ajustes, .glosario, .lista-datos) :is(p, dd),
+.prosa li, .nota, .t-sim-d, .t-lec-t > span, .t-fila-t > span, .web-cat a > span > span { text-align: justify; text-wrap: wrap; hyphens: auto; }
+:is(.carta, .piramide, .caja-t, .barras, .rap-mas) :is(p, dd), p.caja-t, .barras dd, .rap .rap-mas { text-align: inherit; }
+
+.lista-datos div:has(> strong), .lista-datos p:has(> strong:first-child), main p:not(.prosa p, .carta p):has(> strong:first-child) { text-align: left; }
+
+main .consigna { text-align: left; }
+
+/* Cabecera y secciones */
+.cabeza { flex-wrap: wrap; align-items: flex-end; gap: 16px 32px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.cabeza > div:first-child { flex: 1 1 22em; min-width: 0; }
+.pagina > .cabeza + * { margin-top: 28px; }
+.pagina > section > h2, .pagina > section > .titulo-fila, .dos-col h2, .ajustes h2 { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 1.3em; }
+.pagina > section > .titulo-fila { font-size: 1em; flex-wrap: wrap; }
+.pagina > section > * + :is(h2, .titulo-fila) { margin-top: 44px; }
+.pagina > section > :is(h2, .titulo-fila) + :is(.rejilla, .web-cat, .prog, .prog-cat, .cola, .sims), .dos-col h2 + :is(ul, ol) { margin-top: 0; }
+.dos-col { margin-top: 32px !important; }
+
+/* Volver a empezar y borrar */
+.reinicio { display: flex; flex-wrap: wrap; gap: 8px; }
+.reinicio button, .rap-re { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; background: var(--raised); font-weight: 700; font-size: 0.94em; line-height: 1.2; }
+.reinicio button:disabled { background: none; color: var(--muted); font-weight: 400; padding-inline: 0; }
+
+/* Listas: filas separadas por líneas */
+.rejilla, .rejilla:is(.dos, .tres, .lecs, .simus, .mazos, .fichas) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.web-cat { list-style: none; padding: 0; }
+.banco summary > code { justify-self: start; background: none; padding: 0; font-size: 1.06em; }
+.t-sim { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-content: start; }
+.t-sim .loseta { grid-row: 1 / span 3; margin: 2px 0 0; }
+.t-sim > :not(.loseta) { grid-column: 2; }
+.t-sim strong { font-size: 1.06em; line-height: 1.3; }
+.t-sim-d, .t-lec-t > span, .t-fila-t > span { font-size: 0.94em; line-height: 1.5; }
+.t-sim small { justify-content: flex-start; gap: 4px; margin-top: 2px; padding-top: 0; }
+.t-sim, .t-lec, .t-fila, .sims :is(a, button) { padding: 18px 0; background: none; border-bottom: 1px solid var(--border); }
+.t-lec, .t-fila { gap: 16px; }
+.t-lec { align-items: flex-start; }
+.loseta b { border-color: var(--bg); }
+.banco, .metas, .sims { gap: 0; }
+.banco details, .metas > li { padding: 0; background: none; border-bottom: 1px solid var(--border); }
+.banco summary { padding: 18px 0; }
+.metas > li > a:first-child, .propia label { padding: 18px 0; }
+.aro { background: radial-gradient(circle, var(--bg) 56%, transparent 58%), conic-gradient(var(--line-ink, var(--acento)) calc(var(--v) * 360deg), var(--field) 0); }
+.aro[data-ok] { background: var(--ok); }
+.lista-datos > li, .glosario > div { padding: 18px 0; }
+.glosario dd { margin-top: 6px; }
+.comandos li + li { margin-top: 28px; }
+.comandos p { margin-bottom: 10px; }
+.cola.cola { gap: 0; }
+.cola.cola :is(a, button) { padding: 18px 0; background: none; border-bottom: 1px solid var(--border); }
+.ajustes { gap: 48px; }
+.ajustes section { padding: 0; background: none; }
+.ajustes section > * + * { margin-top: 18px; }
+
+.banco { grid-template-columns: minmax(0, 1fr); }
+
+/* Barras de lectura, pruebas y prácticas */
+.barras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px clamp(14px, 4vw, 64px); }
+.pagina > section > .barras { margin-top: 20px; }
+.barras > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.barras dt { font-weight: 700; }
+.barras dd { margin: 0 0 8px; font-size: 0.94em; font-variant-numeric: tabular-nums; }
+.cat-cab .barras { max-width: 720px; margin-top: 20px; }
+.prog, .prog-cat { list-style: none; padding: 0; }
+.prog > li, .prog-cat > li { display: grid; gap: 12px 32px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.prog small { display: block; color: var(--muted); }
+.prog b { font-variant-numeric: tabular-nums; }
+.prog .avance { width: 100%; }
+.prog-cat a { display: flex; align-items: center; gap: 14px; min-height: 44px; text-decoration: none; }
+
+/* Tablas de las lecciones */
+.prosa .tabla { border-width: 0 0 1px; }
+.prosa .tabla :is(th, td) { padding: 12px 20px 12px 0; }
+.prosa .tabla :is(th, td):last-child { padding-right: 0; }
+.prosa .tabla th { background: none; border-bottom: 2px solid var(--line-ink, var(--text)); }
+.prosa .tabla td:first-child { font-weight: 700; }
+
+/* Preguntas rápidas. El alto no cambia al responder: el resultado ocupa el lugar de las opciones. */
+.rap { background: color-mix(in oklab, var(--line) 9%, var(--bg)); }
+:root.dark .rap { background: color-mix(in oklab, var(--line) 18%, var(--bg)); }
+.rap-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 3.2em; padding: 0 18px; white-space: nowrap; background: var(--line); color: var(--on-line); line-height: 1.2; }
+.rap-cab strong { display: flex; align-items: center; gap: 10px; }
+.rap-cab span { font-variant-numeric: tabular-nums; }
+.rap-t { height: 4px; background: color-mix(in oklab, var(--line) 22%, var(--bg)); }
+.rap-t i { display: block; height: 100%; background: var(--line-ink); transform-origin: left; animation: rap-t linear forwards; }
+.rap:has(.rap-ex:hover) .rap-t i { animation-play-state: paused; }
+@keyframes rap-t { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.rap-pie { display: flex; justify-content: space-between; gap: 10px; padding: 14px 18px; }
+.rap-pie .boton { flex: 1; padding-inline: 10px; white-space: nowrap; }
+.web-rap .web-in { padding-block: 28px 44px; }
+.web > .web-rap { border-top: 0; }
+
+/* Instalar */
+.web-llevar { margin-top: 28px; }
+.web-llevar .boton { margin-top: 18px; background: var(--line); color: var(--on-line); }
+.pasos-app { display: grid; gap: 18px clamp(32px, 4vw, 72px); }
+.pasos-app dt { font-weight: 700; }
+.pasos-app dd { margin: 4px 0 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.rejilla, .sims, .cola) :is(a, button):hover { background: none; }
+  :is(.rejilla, .sims, .cola, .prog-cat) :is(a, button):hover strong { text-decoration: underline; text-underline-offset: 0.18em; }
+  .rap-op button:hover { border-color: var(--line-ink); background: color-mix(in oklab, var(--line) 12%, var(--bg)); }
+  .reinicio button:not(:disabled):hover, .rap-re:hover { background: var(--border); }
+}
+/* En el celular cada fila de una tabla es una ficha: el primer dato es el título y los demás llevan el nombre de su columna. */
+@media (max-width: 599px) {
+  .cabeza { align-items: flex-start; }
+  .cabeza > div:first-child { flex-basis: 100%; }
+  .prog > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .prog > li > .reinicio { grid-area: 1 / 2; }
+  .prog > li > b { min-width: 5em; text-align: right; }
+  .prosa .tabla :is(table, tbody, tr, td) { display: block; }
+  .prosa .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prosa .tabla { position: relative; overflow: visible; border-bottom: 0; }
+  .prosa .tabla tr { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .prosa .tabla td { padding: 0; border: 0; line-height: 1.5; }
+  .prosa .tabla td + td { margin-top: 4px; }
+  .prosa .tabla td:first-child { font-size: 1.08em; }
+  .prosa .tabla td + td:not([data-t=''])::before { content: attr(data-t) ': '; color: var(--line-ink, var(--muted)); font-weight: 700; }
+}
+
+@media (min-width: 600px) {
+  .rejilla.rejilla { column-gap: clamp(28px, 3.4vw, 60px); }
+  .rejilla:is(.dos, .tres, .lecs, .simus, .mazos, .fichas) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rap-cab, .rap-pie { padding-inline: 28px; }
+  .rap-pie .boton { flex: none; padding-inline: 24px; }
+  .pasos-app { grid-template-columns: repeat(3, 1fr); }
+  .prog > li { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 7em 8em; }
+  .prog-cat > li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+@media (min-width: 1000px) {
+  .pagina { padding-block: 40px 56px; }
+  .pagina > .cabeza h1 { font-size: 2.3em; }
+  .pagina > section { margin-top: 48px; }
+  .rejilla:is(.tres, .lecs, .simus, .mazos, .fichas) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rap-cab, .rap-pie { padding-inline: 32px; }
+
+  /* Lección: el título de cada parte a la izquierda y su contenido a la derecha. */
+  .lectura { padding-block: 44px 56px; }
+  .lectura .prosa { position: relative; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); column-gap: clamp(36px, 4vw, 72px); }
+  .lectura .prosa > div:not([class]) { display: contents; }
+  .lectura .prosa > *, .lectura .prosa > div:not([class]) > * { grid-column: 2; min-width: 0; }
+  .lectura .prosa > div:first-child > :not(h2, h2 ~ *), .lectura .prosa > :is(.cierre, .vacio) { grid-column: 1 / -1; }
+  .lectura .prosa > * + div:not([class]) > :first-child:not(h2) { margin-top: 1.5em; }
+  .lectura .prosa > div:not([class]) > h2 { grid-column: 1; margin: 44px 0 -6em; padding-top: 26px; font-size: 1.25em; align-self: start; }
+  .lectura .prosa > div:not([class]) > h2::before { content: ''; position: absolute; left: 0; right: 0; height: 1px; margin-top: -26px; background: var(--border); }
+  .lectura .prosa > div:not([class]) > h2 + *, .lectura .prosa > div:not([class]):has(> h2:last-child) + :not(div:not([class])) { margin-top: 70px; }
+  .lectura .prosa > div:first-child > h2:first-child { margin-top: 0; }
+  .lectura .prosa > div:first-child > h2:first-child + * { margin-top: 26px; }
+}

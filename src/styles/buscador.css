@@ -1,0 +1,44 @@
+/* Buscador: se abre encima de la página, que queda a la vista detrás. */
+.busca-fondo { position: fixed; inset: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 62%, transparent); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); transition: opacity 150ms ease-out; }
+.busca { position: fixed; z-index: 41; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; flex-direction: column; max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); max-width: 820px; margin: 0 auto; background: var(--bg); border: 1px solid var(--field); box-shadow: 0 16px 48px rgb(0 0 0 / 0.28); outline: 0; transition: opacity 150ms ease-out, height 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+:is(.busca-fondo, .busca):is([data-starting-style], [data-ending-style]) { opacity: 0; }
+.busca:not([data-llena]) .busca-cuerpo { display: none; }
+.busca-campo { display: flex; align-items: center; padding: 0 6px 0 14px; flex: none; }
+.busca-campo > svg { color: var(--acento); }
+.busca-campo input { flex: 1; min-width: 0; height: 58px; padding: 0 12px; background: none; border: 0; outline: 0; font-size: max(17px, 1.1em); appearance: none; }
+.busca-campo input::-webkit-search-cancel-button { display: none; }
+.busca-tipos { display: flex; gap: 6px; padding: 0 14px 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; flex: none; }
+.busca-tipos button { flex: none; min-height: 38px; padding: 0 12px; background: var(--raised); font-size: 0.9em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.busca-tipos button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); font-weight: 700; }
+.busca-cuerpo { min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--border); }
+.busca ul { list-style: none; padding: 0; }
+.busca li { padding: 12px 16px; cursor: pointer; line-height: 1.4; }
+.busca li + li { border-top: 1px solid var(--border); }
+.busca li > * { display: block; overflow-wrap: anywhere; }
+.busca li[data-activo] { background: var(--raised); }
+.busca-que { font-size: 0.85em; font-weight: 700; color: var(--tono); }
+.busca-d { color: var(--muted); font-size: 0.94em; }
+.busca mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.busca-d mark { color: var(--text); font-weight: 700; }
+.busca { --tono: var(--muted); }
+.busca [data-tipo='leccion'], .busca [data-tipo='puerto'] { --tono: var(--Ri, var(--R)); }
+.busca [data-tipo='comando'], .busca [data-tipo='simulacion'] { --tono: var(--Si, var(--S)); }
+.busca [data-tipo='sigla'] { --tono: var(--Fi, var(--F)); }
+.busca [data-tipo='evento'], .busca [data-tipo='ataque'] { --tono: var(--Ci, var(--C)); }
+.busca [data-tipo='herramienta'] { --tono: var(--Hi); }
+.busca [data-tipo='pregunta'] { --tono: var(--Ei, var(--E)); }
+.busca-nota { padding: 16px; color: var(--muted); }
+.busca-mas { width: 100%; min-height: 50px; border-top: 1px solid var(--border); text-align: center; font-weight: 700; color: var(--acento); }
+@media (hover: hover) and (pointer: fine) {
+  .busca-tipos button:not([aria-pressed='true']):hover { background: var(--border); }
+  .busca-tipos { flex-wrap: wrap; }
+}
+/* En pantallas grandes queda en el centro. Al escribir crece una sola vez, con alto fijo. */
+@media (min-width: 700px) {
+  .busca { top: 50%; translate: 0 -50%; width: calc(100vw - 64px); height: 70px; overflow: hidden; }
+  .busca[data-llena] { height: min(640px, 76dvh); }
+  .busca-campo { padding: 0 10px 0 22px; }
+  .busca-campo input { height: 68px; font-size: 1.2em; }
+  .busca-tipos { padding: 0 22px 14px; }
+  .busca li { padding: 14px 22px; }
+}

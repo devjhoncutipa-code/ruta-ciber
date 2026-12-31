@@ -1,0 +1,12 @@
+/* Todas las páginas empiezan y terminan en la misma línea que el inicio. */
+@media (min-width: 700px) {
+  .pagina, .lectura, .letrero-in, .tira-cat > div { max-width: none; padding-inline: clamp(32px, 5vw, 110px); }
+}
+@media (min-width: 1000px) {
+  :root { --ancho: min(83vw, 1500px); }
+  .pagina, .pagina.ancha, .lectura, .letrero-in, .tira-cat > div { max-width: var(--ancho); padding-inline: 0; }
+  .angosta { max-width: none; }
+  .opciones { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .letrero .portada { right: 0; }
+  .sesion-pie { text-align: center; }
+}

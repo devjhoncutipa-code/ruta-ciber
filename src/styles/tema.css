@@ -1,0 +1,31 @@
+/* Paleta: escalas de Radix Colors. Cada componente usa solo los nombres de abajo. */
+@import '@radix-ui/colors/slate.css';
+@import '@radix-ui/colors/slate-dark.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/amber-dark.css';
+@import '@radix-ui/colors/sky.css';
+@import '@radix-ui/colors/sky-dark.css';
+@import '@radix-ui/colors/violet.css';
+@import '@radix-ui/colors/violet-dark.css';
+
+/* .dark también sirve para una zona oscura dentro del tema claro: la terminal. */
+:root, .dark {
+  --bg: var(--slate-1); --panel: var(--slate-2); --raised: var(--slate-4); --border: var(--slate-6); --field: var(--slate-9); --text: var(--slate-12); --muted: var(--slate-11);
+  --ink: var(--amber-9); --on-ink: #1c1a14; --acento: var(--amber-11);
+}
+:root { --panel: var(--slate-3); --acento: #995700; }
+:root[data-acento='celeste'], :root[data-acento='celeste'] .dark { --ink: var(--sky-9); --on-ink: #0d1c24; --acento: var(--sky-11); }
+:root[data-acento='violeta'], :root[data-acento='violeta'] .dark { --ink: var(--violet-9); --on-ink: #fff; --acento: var(--violet-11); }
+:root[data-acento='neutro'], :root[data-acento='neutro'] .dark { --ink: var(--slate-12); --on-ink: var(--slate-1); --acento: var(--slate-12); }
+:root {
+  color-scheme: light;
+  --ok: oklch(0.45 0.12 155); --ok-bg: oklch(0.955 0.035 155); --bad: oklch(0.5 0.18 25); --bad-bg: oklch(0.96 0.025 25); --warn-bg: oklch(0.96 0.05 90);
+  --R: oklch(0.5 0.19 260); --F: oklch(0.48 0.17 300); --S: oklch(0.55 0.16 45); --C: oklch(0.52 0.11 245); --H: #f2b600; --E: oklch(0.5 0.2 0);
+  --Hi: oklch(0.5 0.11 80);
+}
+.dark {
+  color-scheme: dark;
+  --panel: var(--slate-2); --acento: var(--amber-11);
+  --ok: oklch(0.8 0.14 155); --ok-bg: oklch(0.28 0.05 155); --bad: oklch(0.78 0.13 25); --bad-bg: oklch(0.28 0.06 25); --warn-bg: oklch(0.3 0.05 90);
+  --Ri: oklch(0.76 0.12 260); --Fi: oklch(0.78 0.12 300); --Si: oklch(0.78 0.13 50); --Ci: oklch(0.8 0.09 245); --Hi: #f2b600; --Ei: oklch(0.77 0.14 0);
+}

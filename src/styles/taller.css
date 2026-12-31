@@ -1,0 +1,115 @@
+/* Simular y Repaso, por fuera y por dentro. */
+.taller > .bloque { margin-top: 44px; }
+.taller > .cabeza + .bloque { margin-top: 32px; }
+.bloque > header h2 { font-size: 1.3em; }
+.bloque > header p { margin-top: 6px; color: var(--muted); font-size: 0.94em; line-height: 1.5; text-align: justify; hyphens: auto; }
+.bloque > * + * { margin-top: 16px !important; }
+
+/* Filas: las columnas miden lo mismo en todas, así nada baila. */
+.renglones { list-style: none; padding: 0; border-top: 1px solid var(--border); }
+.renglones > li { border-bottom: 1px solid var(--border); }
+.renglon { display: grid; grid-template: 'i t f' auto 'i b f' auto / 46px minmax(0, 1fr) 20px; align-items: center; gap: 10px 16px; padding: 18px 0; text-decoration: none; }
+.renglon .loseta { grid-area: i; align-self: start; }
+.renglon-t { grid-area: t; line-height: 1.3; }
+.renglon-t strong { display: block; font-size: 1.06em; }
+.renglon-t span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.94em; line-height: 1.45; text-align: justify; hyphens: auto; }
+.renglon .avance { grid-area: b; width: auto; margin-right: 7.4em; }
+.renglon-m { grid-area: b; justify-self: end; width: 6.6em; text-align: right; color: var(--muted); font-size: 0.94em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.renglon-m[data-si] { color: var(--text); font-weight: 700; }
+.renglon > svg { grid-area: f; color: var(--muted); }
+.renglon[data-toque] { --toque: color-mix(in oklab, var(--line) 24%, var(--bg)); background: var(--toque); box-shadow: -10px 0 0 var(--toque), 10px 0 0 var(--toque); }
+
+/* Hoy */
+.hoy { display: grid; gap: 20px; padding: 20px 0; border-block: 1px solid var(--border); }
+.hoy p { display: flex; align-items: center; gap: 14px; line-height: 1.3; }
+.hoy p strong { font-size: 2.6em; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.taller .semana { max-width: none; gap: 6px; }
+.taller .semana i { width: 34px; height: 34px; }
+
+/* Cabecera de un ejercicio: los dos botones miden igual, estén activos o no. */
+.cabeza .reinicio button { justify-content: center; }
+.cabeza .reinicio button:disabled { padding-inline: 14px; box-shadow: inset 0 0 0 1px var(--border); }
+
+/* Dentro del ejercicio */
+.taller .mesa > * { min-width: 0; }
+.mision > div > * + * { margin-top: 18px; }
+.taller .selector { border-left: 4px solid var(--ink); }
+.taller :is(.mision, .puesto) > * + * { margin-top: 18px; }
+.taller :is(.mision, .puesto) > * + h2 { margin-top: 32px; }
+.taller :is(.mision, .puesto) > h2:not(.alerta-t, .consigna) { padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 1.15em; }
+.taller .grupo + .grupo { margin-top: 32px; }
+.taller .grupo > legend { margin-bottom: 12px; font-size: 1.15em; }
+.taller .grupo + .boton { margin-top: 32px; }
+/* Opciones en bloques: se ve dónde tocar y cuál elegiste */
+.taller .radio { align-items: center; min-height: 52px; padding: 10px 14px; border: 0; background: var(--panel); }
+.taller .radio + .radio { margin-top: 8px; border: 0; }
+.taller .radio:has(input:checked):not(.bien, .mal) { background: color-mix(in oklab, var(--ink) 22%, var(--bg)); box-shadow: inset 0 0 0 2px var(--acento); }
+.taller .radio.bien { background: var(--ok-bg); }
+.taller .radio.mal { background: var(--bad-bg); }
+.taller .sims b { color: var(--muted); font-size: 0.94em; white-space: nowrap; }
+.taller .sims svg { color: var(--muted); }
+.taller > .sims { border-top: 1px solid var(--border); }
+
+@media (hover: hover) and (pointer: fine) {
+  .renglon:hover strong { text-decoration: underline; text-underline-offset: 0.18em; }
+  .renglon:hover > svg { color: var(--text); }
+}
+@media (max-width: 599px) {
+  .cabeza .reinicio { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .cabeza .reinicio button { padding-inline: 8px; }
+  .cabeza .reinicio button:only-child { grid-column: 1 / -1; }
+  /* Las pestañas entran completas; las de texto largo usan dos líneas. */
+  .taller .pestanas:not(.partida) { margin-inline: 0; padding-inline: 0; gap: 4px; }
+  .taller .pestanas:not(.partida) button { flex: 1 1 auto; padding: 6px 4px; font-size: clamp(12.5px, 3.7vw, 0.94em); text-align: center; }
+  .taller .pestanas.partida button { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.2; }
+  .taller .grupo .chips { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .taller .grupo .chips button { padding-inline: 4px; white-space: normal; line-height: 1.2; text-align: center; }
+  .taller .boton.grande, .taller .mision > .boton { width: 100%; }
+}
+@media (min-width: 600px) {
+  .hoy { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: clamp(24px, 4vw, 56px); }
+}
+@media (min-width: 760px) {
+  .renglon { grid-template: 'i t b m f' auto / 46px minmax(0, 1fr) clamp(120px, 15vw, 240px) 7em 20px; gap: 0 clamp(16px, 2vw, 28px); padding: 16px 0; }
+  .renglon .loseta { align-self: center; }
+  .renglon .avance { margin: 0; }
+  .renglon-m { grid-area: m; width: auto; }
+}
+@media (min-width: 1000px) {
+  .taller > .pestanas:not(.partida) { margin-bottom: 0; }
+  .taller > .bloque { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); column-gap: clamp(36px, 4vw, 72px); align-items: start; margin-top: 56px; }
+  .taller > .cabeza + .bloque, .taller > .pestanas + .bloque { margin-top: 40px; }
+  .bloque > * + * { margin-top: 0 !important; }
+  .bloque > header { padding-top: 16px; border-top: 1px solid var(--border); }
+
+  /* Dos zonas separadas por una línea de arriba abajo */
+  .taller .mesa:not(:has(> .correo), .banda, .caso) { --hueco: clamp(24px, 2.6vw, 44px); align-items: stretch; gap: 0; }
+  .taller .mesa:not(:has(> .correo), .banda, .caso) > :nth-child(1) { padding-right: var(--hueco); border-right: 1px solid var(--border); }
+  .taller .mesa:not(:has(> .correo), .banda, .caso) > :nth-child(2) { margin-left: var(--hueco); }
+  /* Misión arriba, en dos mitades; la zona de trabajo debajo, a todo el ancho */
+  .taller .mesa:is(.banda, .caso) { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .banda > .mision { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 4vw, 64px); padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .banda > .mision > * { margin: 0 !important; min-width: 0; }
+  .banda .tareas { columns: 2; column-gap: 28px; align-self: start; }
+  .banda .tareas li { break-inside: avoid; }
+  .banda > .consola { height: clamp(360px, 54dvh, 540px); min-height: 0; }
+
+  /* Consola SOC: cuatro decisiones, dos por fila y del mismo alto */
+  .caso .datos.par { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 4vw, 64px); }
+  .caso .datos.par > div { border-block: 1px solid var(--border); }
+  .caso > .mision form { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(32px, 4vw, 64px); }
+  .caso > .mision form > * { margin: 0 !important; }
+  .caso > .mision form > .boton { grid-column: 1 / -1; width: 100%; }
+  .caso form .grupo { display: flex; flex-direction: column; }
+  .caso form .grupo .radio { flex: 1; }
+  .caso .evaluacion { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 4vw, 64px); }
+  .taller .opciones:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+
+  /* Preparar un examen o una entrevista: qué, a la izquierda; cuánto, a la derecha. */
+  .taller .angosta:has(> .grupo + .grupo) { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(48px, 6vw, 110px); grid-template-rows: repeat(2, auto) 1fr; align-items: start; }
+  .taller .angosta > .grupo:first-child { grid-row: 1 / span 4; }
+  .taller .angosta > .grupo:first-child ~ * { grid-column: 2; justify-self: start; }
+  .taller .angosta > .grupo:nth-child(2) { margin-top: 0; }
+  .taller .ejercicio .campo { max-width: 520px; height: 54px; vertical-align: top; }
+  .taller .ejercicio .campo + .boton { margin: 16px 0 0 12px; min-height: 54px; vertical-align: top; }
+}

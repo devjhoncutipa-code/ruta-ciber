@@ -1,0 +1,75 @@
+/* Celular: una sola columna de lectura, con margen a los lados, aire entre bloques
+   y líneas finas en lugar de cajas. Se carga al final para mandar sobre lo demás. */
+@media (max-width: 599px) {
+  :root { --lado: clamp(16px, 5.8vw, 24px); }
+  body { line-height: 1.6; padding-bottom: calc(var(--tabs) + 8px); }
+  .barra { padding-left: calc(var(--lado) + env(safe-area-inset-left)); padding-right: calc(var(--lado) - 11px + env(safe-area-inset-right)); }
+
+  /* Márgenes */
+  .pagina, .lectura { padding: 32px var(--lado) 48px; }
+  .letrero-in { padding: 28px var(--lado) 32px; }
+  .tira-cat > div { padding: 10px var(--lado); }
+  .pestanas:not(.partida) { margin-inline: calc(-1 * var(--lado)); padding-inline: var(--lado); }
+
+  /* Título, resumen y línea */
+  h1 { font-size: 2em; line-height: 1.18; }
+  .cabeza p, .letrero p { margin-top: 12px; font-size: 1.06em; line-height: 1.6; }
+  .pagina > .cabeza + * { margin-top: 24px; }
+  .pagina > * + * { margin-top: 20px; }
+
+  /* Secciones con su título subrayado */
+  .pagina > section { margin-top: 48px; }
+  .pagina > .pestanas + section { margin-top: 32px; }
+  .dos-col { gap: 48px; margin-top: 36px !important; }
+
+  /* Lectura */
+  .prosa { line-height: 1.7; }
+  .prosa > * + *, .prosa > div > * + *, .caja > div > * + * { margin-top: 1.15em; }
+  .prosa h2 { margin-top: 2.2em; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 1.4em; }
+  .prosa h3 { margin-top: 1.8em; }
+  .prosa li + li { margin-top: 0.6em; }
+  .caja { padding: 18px; }
+  .widget { padding: 22px 0; }
+  .prosa .widget > h3 { margin-top: 0; }
+
+  /* Preguntas */
+  .grupo > legend, .pregunta > legend { margin-bottom: 18px; font-size: 1.08em; line-height: 1.5; }
+  .opciones { gap: 12px; }
+  .opcion { min-height: 54px; padding: 13px 16px; }
+  .nota { margin-top: 18px; padding: 16px; }
+
+  /* Inicio */
+  .web-in { padding: 48px var(--lado) 52px; }
+  .web-hero.web-in { padding-top: 32px; }
+  .web-hero p { margin-top: 18px; font-size: 1.04em; line-height: 1.65; }
+  .web-icono { width: 48px; height: 48px; }
+  .web-icono svg { width: 26px; height: 26px; }
+  .web h2 { font-size: 1.65em; }
+  .web-cab div p { margin-top: 14px; }
+  .web-cifra { display: flex; align-items: baseline; margin-top: 16px; padding: 12px 0; border-block: 1px solid var(--border); }
+  .web-cifra strong { font-size: 1.6em; }
+  .web-cab { gap: 0 14px; }
+  .web-cat { margin-top: 8px !important; }
+  .web-cat a { grid-template-columns: 64px minmax(0, 1fr); padding: 20px 0; }
+  .web-cat .portada { width: 64px; }
+  .web-caso pre { padding: 16px 12px; font-size: clamp(10.4px, 2.85vw, 14px); }
+  .web-sims > div + div { margin-top: 20px; }
+  .web-dias { gap: 16px; }
+  .web-mazos a { padding: 14px 0; }
+  .web-areas { gap: 22px 16px; }
+  .web-datos a { padding: 18px 0; }
+  .web-datos b { font-size: 1.6em; }
+  .web-pie nav { gap: 32px 16px; }
+
+}
+
+/* Dedo encima: lo que rozas se marca al instante y se apaga suave al soltar (ui/toque.js). */
+@media (pointer: coarse) {
+  :is(a, button, summary) { transition: background-color 250ms, color 250ms, box-shadow 250ms, filter 250ms, transform 250ms; }
+}
+:is(a, button, summary)[data-toque] { transition-duration: 0ms !important; }
+:is(.web-cat, .web-mazos, .web-datos, .web-pie, .metas, .prog-cat, .rejilla, .sims, .cola, .osi-capa) :is(a, button)[data-toque], summary[data-toque] { --toque: color-mix(in oklab, var(--line, var(--ink)) 24%, var(--fondo, var(--bg))); background: var(--toque) !important; box-shadow: -10px 0 0 var(--toque), 10px 0 0 var(--toque); opacity: 1; transform: none; }
+.osi-capa > button[data-toque], .banco summary[data-toque] { --toque: color-mix(in oklab, var(--ink) 24%, var(--bg)); }
+.reinicio button[data-toque], :is(.boton, .seguir, .a-prueba)[data-toque] { transform: scale(0.96); filter: brightness(0.8); opacity: 1; }
+:is(.pestanas, .chips, .tira-cat > div, .notas, .opciones, .dos-botones, .acentos) > :is(button, a)[data-toque]:not([aria-pressed='true'], [aria-current]), :is(.icono, .atras, .marca)[data-toque] { background: color-mix(in oklab, var(--ink) 45%, var(--bg)); }
+.tabs a[data-toque] .tab-i { background: color-mix(in oklab, var(--ink) 45%, var(--bg)); color: var(--text); }

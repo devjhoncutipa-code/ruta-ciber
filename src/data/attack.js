@@ -1,0 +1,77 @@
+/* MITRE ATT&CK Enterprise v20. Orden de la matriz. */
+export const VERSION_ATTACK = 'v20'
+
+const t = (id, en, es, d, tec, busca) => ({ id, en, es, d, tec, busca })
+
+export const tacticas = [
+  t('TA0043', 'Reconnaissance', 'Reconocimiento', 'Reunir información antes de atacar.', [['T1595', 'Escaneo activo'], ['T1589', 'Recopilar datos de identidad']], 'Escaneos en el borde, perfiles falsos, consultas raras a tu web.'),
+  t('TA0042', 'Resource Development', 'Preparación de recursos', 'Conseguir dominios, servidores, cuentas y malware.', [['T1583.001', 'Comprar dominios'], ['T1588', 'Obtener herramientas']], 'Dominios parecidos al tuyo recién registrados.'),
+  t('TA0001', 'Initial Access', 'Acceso inicial', 'Poner un pie dentro.', [['T1566', 'Phishing'], ['T1190', 'Explotar una aplicación pública'], ['T1078', 'Cuentas válidas']], 'Correo, VPN, servicios publicados.'),
+  t('TA0002', 'Execution', 'Ejecución', 'Correr código en el equipo.', [['T1059.001', 'PowerShell'], ['T1204', 'Ejecución por el usuario'], ['T1047', 'WMI']], '4688, 4104 y Sysmon 1.'),
+  t('TA0003', 'Persistence', 'Persistencia', 'Seguir dentro después de un reinicio.', [['T1053.005', 'Tarea programada'], ['T1547.001', 'Claves Run'], ['T1136', 'Crear una cuenta']], '4698, 7045, 4720 y Sysmon 13.'),
+  t('TA0004', 'Privilege Escalation', 'Escalada de privilegios', 'Obtener más permisos.', [['T1068', 'Explotar una vulnerabilidad'], ['T1548', 'Abusar del control de elevación']], '4672, 4732 y procesos que pasan a SYSTEM.'),
+  t('TA0005', 'Stealth', 'Sigilo', 'Pasar inadvertido.', [['T1027', 'Ofuscar archivos'], ['T1036', 'Hacerse pasar por algo legítimo'], ['T1070', 'Borrar rastros']], 'Nombres falsos de sistema, rutas raras, comandos codificados.'),
+  t('TA0112', 'Defense Impairment', 'Deterioro de defensas', 'Romper o apagar los controles.', [['T1685', 'Desactivar o modificar herramientas'], ['T1686', 'Modificar el firewall del sistema']], '1102, 4719, 5001 y agentes que dejan de reportar.'),
+  t('TA0006', 'Credential Access', 'Acceso a credenciales', 'Robar nombres de usuario y claves.', [['T1003', 'Volcado de credenciales'], ['T1110', 'Fuerza bruta'], ['T1558.003', 'Kerberoasting']], '4625, 4769 y Sysmon 10 sobre lsass.exe.'),
+  t('TA0007', 'Discovery', 'Descubrimiento', 'Entender el entorno.', [['T1087', 'Descubrir cuentas'], ['T1046', 'Escanear servicios de red'], ['T1082', 'Información del sistema']], 'whoami, net, nltest en ráfaga desde un mismo proceso.'),
+  t('TA0008', 'Lateral Movement', 'Movimiento lateral', 'Pasar a otros equipos.', [['T1021.001', 'RDP'], ['T1021.002', 'Recursos administrativos SMB'], ['T1550.002', 'Pass-the-hash']], '4624 tipo 3 o 10 entre estaciones, 5140, 7045.'),
+  t('TA0009', 'Collection', 'Recolección', 'Juntar los datos que interesan.', [['T1560', 'Comprimir lo recolectado'], ['T1114', 'Recopilar correos']], 'Archivos .zip o .7z grandes en carpetas inusuales.'),
+  t('TA0011', 'Command and Control', 'Comando y control', 'Comunicarse con los equipos tomados.', [['T1071', 'Protocolos de aplicación'], ['T1572', 'Túnel de protocolo'], ['T1105', 'Traer herramientas']], 'Conexiones regulares, dominios nuevos, DNS extraño.'),
+  t('TA0010', 'Exfiltration', 'Exfiltración', 'Sacar los datos.', [['T1048', 'Por un protocolo alternativo'], ['T1567.002', 'A almacenamiento en la nube']], 'Muchos bytes enviados, de noche, a un destino nuevo.'),
+  t('TA0040', 'Impact', 'Impacto', 'Dañar, cifrar o interrumpir.', [['T1486', 'Cifrar datos'], ['T1490', 'Impedir la recuperación'], ['T1489', 'Detener servicios']], 'Cambios masivos de archivos, borrado de copias sombra.'),
+]
+
+export const piramide = [
+  { n: 'TTP', dif: 'Muy difícil', d: 'Su forma de trabajar. Cambiarla lo obliga a aprender de nuevo.', ej: 'Office lanza PowerShell codificado' },
+  { n: 'Herramientas', dif: 'Difícil', d: 'Debe encontrar o programar otra.', ej: 'Un cargador concreto detectado por su comportamiento' },
+  { n: 'Artefactos de red y equipo', dif: 'Molesto', d: 'Rastros propios de su herramienta.', ej: 'Un User-Agent raro o una clave de registro' },
+  { n: 'Dominios', dif: 'Simple', d: 'Registrar otro cuesta poco, pero toma algo de tiempo.', ej: 'actualiza-quilla.example' },
+  { n: 'Direcciones IP', dif: 'Fácil', d: 'Cambia de servidor en minutos.', ej: '203.0.113.45' },
+  { n: 'Hashes', dif: 'Trivial', d: 'Un solo byte distinto produce otro hash.', ej: 'SHA-256 de un archivo' },
+]
+
+/* Técnicas que usan los simuladores, para mostrar nombre y táctica. */
+export const tecnicas = {
+  T1595: 'Escaneo activo',
+  T1046: 'Escaneo de servicios de red',
+  T1566: 'Phishing',
+  'T1566.001': 'Phishing con adjunto',
+  'T1566.002': 'Phishing con enlace',
+  T1078: 'Cuentas válidas',
+  T1110: 'Fuerza bruta',
+  'T1110.001': 'Adivinar contraseñas',
+  'T1110.003': 'Password spraying',
+  'T1110.004': 'Credential stuffing',
+  T1059: 'Intérprete de comandos',
+  'T1059.001': 'PowerShell',
+  T1190: 'Explotar una aplicación pública',
+  'T1505.003': 'Web shell',
+  'T1053.005': 'Tarea programada',
+  'T1543.003': 'Servicio de Windows',
+  'T1547.001': 'Claves Run del registro',
+  'T1136.001': 'Crear una cuenta local',
+  'T1136.002': 'Crear una cuenta de dominio',
+  T1098: 'Manipular cuentas',
+  'T1003.001': 'Memoria de LSASS',
+  'T1003.006': 'DCSync',
+  'T1558.003': 'Kerberoasting',
+  'T1557.002': 'Envenenamiento de caché ARP',
+  'T1021.001': 'Escritorio remoto',
+  'T1021.002': 'Recursos administrativos SMB',
+  'T1569.002': 'Ejecución por servicio',
+  'T1071.001': 'Comando y control por web',
+  'T1071.004': 'Comando y control por DNS',
+  T1572: 'Túnel de protocolo',
+  'T1048.003': 'Exfiltración por protocolo sin cifrar',
+  'T1567.002': 'Exfiltración a la nube',
+  'T1685': 'Desactivar o modificar herramientas',
+  'T1685.005': 'Borrar registros de Windows',
+  T1486: 'Cifrado de datos',
+  T1490: 'Impedir la recuperación',
+  T1498: 'Denegación de servicio de red',
+  T1499: 'Denegación de servicio del equipo',
+  T1621: 'Generar solicitudes de MFA',
+  'T1114.003': 'Regla de reenvío de correo',
+  T1204: 'Ejecución por el usuario',
+  T1105: 'Transferir herramientas',
+}

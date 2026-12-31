@@ -1,0 +1,39 @@
+{
+  "name": "ruta-ciber",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PWA de estudio: redes, seguridad, sistemas, SOC, SIEM, herramientas, simuladores y preparación de entrevista.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^6.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@radix-ui/colors": "^3.0.0",
+    "lucide-react": "^1.96.0",
+    "minisearch": "^7.3.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "marked": "^18.4.4",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^15.0.20",
+      "minimatch": "^11.0.31"
+    }
+  }
+}

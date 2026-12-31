@@ -1,0 +1,82 @@
+/* Catálogo. l: 'Libre' | 'Comercial' | 'Gratis' (servicio con uso gratuito). */
+const h = (n, g, l, d) => ({ n, g, l, d })
+
+export const gruposHerramientas = {
+  siem: 'SIEM y registros',
+  equipo: 'Equipo final',
+  red: 'Red',
+  escaneo: 'Escaneo y web',
+  intel: 'Inteligencia e indicadores',
+  forense: 'Forense y malware',
+  casos: 'Casos y automatización',
+  practica: 'Para practicar',
+}
+
+export const herramientas = [
+  h('Splunk', 'siem', 'Comercial', 'Búsqueda y correlación con SPL. De los más pedidos.'),
+  h('Microsoft Sentinel', 'siem', 'Comercial', 'SIEM en la nube con KQL.'),
+  h('IBM QRadar', 'siem', 'Comercial', 'Agrupa eventos en ofensas. Usa AQL.'),
+  h('Elastic Security', 'siem', 'Libre', 'Búsqueda y detección sobre Elasticsearch.'),
+  h('Wazuh', 'siem', 'Libre', 'Agentes, integridad de archivos y alertas. Ideal para un laboratorio.'),
+  h('FortiSIEM', 'siem', 'Comercial', 'SIEM de Fortinet.'),
+  h('FortiAnalyzer', 'siem', 'Comercial', 'Registros e informes de equipos Fortinet.'),
+  h('Security Onion', 'siem', 'Libre', 'Distribución con Suricata, Zeek y Elastic lista para usar.'),
+
+  h('Microsoft Defender for Endpoint', 'equipo', 'Comercial', 'EDR integrado con Windows y Microsoft 365.'),
+  h('CrowdStrike Falcon', 'equipo', 'Comercial', 'EDR en la nube, muy extendido.'),
+  h('SentinelOne', 'equipo', 'Comercial', 'EDR con respuesta automática.'),
+  h('Cortex XDR', 'equipo', 'Comercial', 'XDR de Palo Alto Networks.'),
+  h('Sysmon', 'equipo', 'Gratis', 'Registro detallado de procesos, red y DNS en Windows.'),
+  h('Autoruns', 'equipo', 'Gratis', 'Muestra todo lo que arranca con Windows.'),
+  h('Process Explorer', 'equipo', 'Gratis', 'Árbol de procesos con firmas y conexiones.'),
+  h('Velociraptor', 'equipo', 'Libre', 'Recolecta evidencia de muchos equipos a la vez.'),
+  h('osquery', 'equipo', 'Libre', 'Consulta el estado de un equipo con SQL.'),
+
+  h('Wireshark', 'red', 'Libre', 'Analiza paquetes con detalle por capas.'),
+  h('tcpdump', 'red', 'Libre', 'Captura desde la consola.'),
+  h('Suricata', 'red', 'Libre', 'IDS e IPS basado en reglas.'),
+  h('Snort', 'red', 'Libre', 'El IDS clásico, hoy de Cisco.'),
+  h('Zeek', 'red', 'Libre', 'Describe todo el tráfico en registros.'),
+  h('FortiGate', 'red', 'Comercial', 'Firewall de nueva generación muy usado en la región.'),
+  h('Palo Alto NGFW', 'red', 'Comercial', 'Firewall que identifica aplicaciones.'),
+  h('pfSense y OPNsense', 'red', 'Libre', 'Firewalls para laboratorio y pymes.'),
+
+  h('Nmap', 'escaneo', 'Libre', 'Descubre equipos, puertos y servicios.'),
+  h('Nessus', 'escaneo', 'Comercial', 'Análisis de vulnerabilidades. Tiene una edición gratuita limitada.'),
+  h('OpenVAS (Greenbone)', 'escaneo', 'Libre', 'Análisis de vulnerabilidades de código abierto.'),
+  h('Burp Suite', 'escaneo', 'Comercial', 'Intercepta y prueba aplicaciones web. Tiene edición comunitaria.'),
+  h('OWASP ZAP', 'escaneo', 'Libre', 'Alternativa abierta para probar webs.'),
+  h('Metasploit', 'escaneo', 'Libre', 'Marco para validar vulnerabilidades con autorización.'),
+
+  h('VirusTotal', 'intel', 'Gratis', 'Reputación de archivos, URL, IP y dominios. Lo que subes es visible para otros.'),
+  h('AbuseIPDB', 'intel', 'Gratis', 'Reportes de abuso por dirección IP.'),
+  h('urlscan.io', 'intel', 'Gratis', 'Visita una página por ti y muestra una captura.'),
+  h('Shodan', 'intel', 'Gratis', 'Qué servicios expone una IP a internet.'),
+  h('Censys', 'intel', 'Gratis', 'Equipos y certificados expuestos.'),
+  h('MISP', 'intel', 'Libre', 'Comparte indicadores entre organizaciones.'),
+  h('MITRE ATT&CK Navigator', 'intel', 'Gratis', 'Dibuja la cobertura de tus detecciones.'),
+  h('Have I Been Pwned', 'intel', 'Gratis', 'Consulta si un correo apareció en una filtración.'),
+
+  h('CyberChef', 'forense', 'Libre', 'Decodifica y transforma datos en el navegador.'),
+  h('Volatility 3', 'forense', 'Libre', 'Analiza capturas de memoria.'),
+  h('Autopsy', 'forense', 'Libre', 'Analiza imágenes de disco.'),
+  h('FTK Imager', 'forense', 'Gratis', 'Crea imágenes de disco y memoria.'),
+  h('KAPE', 'forense', 'Gratis', 'Recolecta artefactos de Windows en minutos. Revisa la licencia para uso comercial.'),
+  h('ANY.RUN', 'forense', 'Gratis', 'Sandbox interactiva. Las tareas gratuitas son públicas.'),
+  h('YARA', 'forense', 'Libre', 'Reglas para reconocer familias de malware.'),
+
+  h('ServiceNow', 'casos', 'Comercial', 'Gestión de tickets, muy común en empresas grandes.'),
+  h('Jira', 'casos', 'Comercial', 'Seguimiento de tareas e incidentes.'),
+  h('TheHive', 'casos', 'Comercial', 'Gestión de incidentes. Desde la versión 5 requiere licencia.'),
+  h('Shuffle', 'casos', 'Libre', 'Automatización de respuesta (SOAR).'),
+  h('Cortex XSOAR', 'casos', 'Comercial', 'SOAR de Palo Alto Networks.'),
+  h('Sigma', 'casos', 'Libre', 'Reglas de detección que se convierten a cualquier SIEM.'),
+
+  h('TryHackMe', 'practica', 'Gratis', 'Laboratorios guiados desde el navegador, con ruta de SOC.'),
+  h('LetsDefend', 'practica', 'Gratis', 'Simula la cola de alertas de un SOC.'),
+  h('CyberDefenders', 'practica', 'Gratis', 'Retos defensivos con evidencia real.'),
+  h('Blue Team Labs Online', 'practica', 'Gratis', 'Investigaciones para equipos defensivos.'),
+  h('Cisco Packet Tracer', 'practica', 'Gratis', 'Simulador de redes de Cisco.'),
+  h('Boss of the SOC', 'practica', 'Gratis', 'Datos de incidentes para practicar en Splunk.'),
+  h('Atomic Red Team', 'practica', 'Libre', 'Pruebas pequeñas para validar detecciones en tu laboratorio.'),
+]
